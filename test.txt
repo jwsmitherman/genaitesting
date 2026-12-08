@@ -1,0 +1,14 @@
+Hi Michelle,
+
+Following up on Friday — we're building a certified reference set of med nec determinations to train and test the AI, and your reviews are the backbone of it.
+
+Could you send me the list of trips you've reviewed for MUSC, Emory and NYU? Just your own reviewed set, not everything from those hospitals — I understand you only look at the cases they escalate to you, and that subset is exactly what we want.
+
+What I'll do with it: run each trip's order form through the model, then put your determination and the model's side by side, line by line. Where you agree, that case becomes part of the reference set. Where you don't, I want to understand why, because those are the cases that tell us what the model is missing.
+
+I'd rather do that review with you directly than guess at it from the notes. Could we get an hour on Monday? I'm out from Wednesday this week, so Monday is my first real window, and by then I'll have the comparison ready for you to work through.
+
+One thing worth saying up front: the goal here isn't to audit your work. It's the opposite — we want the model to reach your conclusions, and right now it doesn't always. The cases where it disagrees with you are the ones with the most to teach us.
+
+Thanks,
+Josh
