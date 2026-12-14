@@ -1,3 +1,208 @@
+Speaker 1 0:00
+Anything needed? I want to start there first, cycle 12, and then we can talk about all the other exciting things that are going on. All right, we're ready to go. So Nambi, you and I talked yesterday, and I gave you the update from my meeting with Mission ML. Any update from them about ingesting that data?
 
+Speaker 2 0:31
+I emailed him today, yesterday, after we talked. Still no response from him. I emailed him at 249 yesterday after our meeting.
+
+Speaker 1 0:42
+Okay, all right.
+
+Speaker 2 0:45
+I'm gonna include you and Jasmine in this for because I just typed out what I'm gonna send to him again to follow up on my email yesterday. All
+
+Speaker 1 0:53
+right, we appreciate that. Thanks so much.
+
+Speaker 3 0:55
+All
+
+Speaker 1 0:57
+right, and so you have some exciting things that you've been working on too. So how's it going?
+
+Speaker 2 1:08
+It's it's going well, and I can share some of the things I've done and found. So just for context, or maybe maybe you can leave with the context, and I can share. All
+
+Speaker 1 1:26
+right. So we are preparing for our work on the wage grade series. So that is quickly approaching. I don't believe, but we will be wrapping up soon the general schedule occupation. It's been a it's been a fun time with those. We're going to welcome the wage grade occupations because they're more standardized and uniform with the skills based model. So we wanted to prepare and also explore by reviewing the current FWCI competency data, our job components data received from, and I'll say ours because it's OPMs from our HR solutions team, and compare that with the wage grade job element and other KSA information descriptions and the job rankings for the wage grade system. And so Namdi heroically took on that tasker right to compare those different models and to see if there's any overlap between either of the models that we can link GS occupations to wage grade occupations or if there's similarities. based on skill as well. So, Nandy, pass it over to you.
+
+Speaker 2 3:11
+Um, sure, April. Um, so when we met, I mean, on Tuesday, April described what the thoughts were. Um, and the first thing that came to mind was, hey, if we're going to link, so the end goal. I always think of the end goal. The end goal is to be able to produce competencies in quote or job components, right? And but we don't. Our FWCI and also our job component models didn't include any wage-based series, so my first thought was, "Hey, can we map the wage-based series to the GS series? You know, the similar any similarities." That was the first thing that came to mind, and if I can map those similarities, then maybe whatever competencies I imagine from those GS series can be attributed to some of those wage-based series. First up, you know it's easy to say, but that might not be fully scientifically backed up, right? Because if I'm mapping it, not all the job or all the attributes of the job in the general series can be attributed to that wage which grade series. So the first thought was let's map them and see how how things go. So I I started by first mapping them, and I used LLM for most of the the work that I did, so I'm sharing my screen. So essentially, so the wage grade series are like column A, and the GS series. So the closest match would be like column B, and it did provide justification why you know column B was the closest match for this column A wage grade series, and also kind of like provided a confidence band, high, medium, low, and I also you know prompted it to give a second match and a third match. The ones that are high are you know where he thought based on the definition, and of course I fed it the standards for both the GS series and also the the wage base series. So that was the first attempt, right? So the first attempt was let's just map them and see. So if I if I know, for example, the 2601 miscellaneous electronic equipment installation and maintenance. It's similar to this. The 0856. Can I use the competences from this model? Yeah, not fully. Yeah, that that would be you know setting us up for some huge lawsuit. Then April just sent an email, you know, with additional documents, and by going through those documents and also in the meeting, she did mention some job elements that we can get job elements from this wage grade series because they're essentially skills-based, so that then became the second approach I took. Was what if I extract all those different job elements, and then use those job elements? And luckily for us, the job component model has a lot. When I say a lot, a lot of job components. Which, if I extract those job elements, we could find some of our elements in those job components, right? And the job components are also linked to competencies. So that became my next approach: was Use find those work evidence based on the the standards for that particular series and break it down by grades, right? Because that's how it's presented in most of those wage grade series. Find the work evidence, interpret it, and try to map it to a job component, and if I map it to that job component, HRS is provided us how the job component maps to competencies. So if I know my job component, I can actually map it to a particular competency. So that became the way or the round. This is all you know still new. It's all as we're having this conversation for feedback and and and to help us refine this method better. So and and I'll give an example is for like the the 08 the W 08 right. So the first evidence here is repair wiring controls equipment and all of that right and this is how we interpreted this work evidence. It interpreted it as restore existing equipment using routine electrical repair methods. And in our job component, we did have a component called performing maintenance of machines, facilities, and tools, and this job component is job component 200. So, if we come to this job component 200, this is the job component 200. Performing maintenance on machine facilities and tools. You see a lot of competencies, and this is all HRS job.
+
+Speaker 2 8:42
+They had given us these job components and competencies that map to these components, and also the definitions for these competencies. Now I have all these particular competencies, but which one is closest to this work evidence? It says it's a technical competence, and of course, I did add the definition of the technical competence based on. And this mostly, Leah, if you remember, this most of these technical competencies. I mean, most of these competencies come from our Mosaic library. So this is that the definition for that, and one that I really liked, that I really highlighted, I wanted that I want to bring here before I stop and and take questions. So this particular one says use trade formulas for electrical and layout calculations such as voltage. He grabbed it from yeah right under the skills and knowledge they must have the ability to interpret and apply you know blah blah blah calculate so he did grab it from and this is for the WG10 and how it interpreted this work evidence was choose and apply mathematical relationships to isolation decisions, and the job component that is closest to this is applying mathematical formulas to systematically solve problems. And if you look for it is job component 43. If you look for job common component 43, okay, sorry, I did. But the other ones 43. All right, so it lists the potential competences that can map to these job components, and of course, based on what I was doing, I was only picking one at the end of the day, which is arithmetic, which was defined as performs computation such as addition, subtraction, you know, multiplication, and so on. So I'll pause for now and just take your thoughts and how we can do this better, and whether you want me to look into other other methods that might be better, given how it's a little bit limiting, right? What we have, but this is very promising, in my opinion.
+
+Speaker 4 11:20
+I appreciate the careful consideration you put into this because I do think that we have the opportunity to go too far and start making inferences that aren't appropriate. It just seemed like you struck a good balance. I I think I don't have any questions right now. I would want to look through it and see, you know, spot check the mapping, see how I feel about it, whatnot.
+
+Speaker 5 11:49
+Okay.
+
+Speaker 4 11:56
+If any of the other psychologists have any comments?
+
+Speaker 6 12:04
+No, I agree with what you said, Leah. Thanks for this, Nami. This is cool.
+
+Speaker 1 12:15
+So, Adam, any thoughts?
+
+Speaker 3 12:24
+Namdi, you set this up to do this automatically. Say it again. You set this up to you set an up this as an auto you set this up as an automated process, right?
+
+Speaker 2 12:35
+Yes, yes. You helping with help ChatGPT and Claude.
+
+Speaker 3 12:40
+Right, right, yeah. Okay. It looks sort of similar to something I've tried to do, but much more advanced, obviously. Um. In terms of pulling, matching evidence to tasks and competencies. Yeah, no, it's. I feel the same way Leah does.
+
+Speaker 1 13:18
+All right, great. Thank you for the feedback. I'm thinking, you know, very exciting. Number one, I shared with you already how excited I am about it. This actually creates our ontology model with a concept that we will be pushing across government, so nicely done. Really appreciate it. I'm also thinking about the job and all the job element in the screen out element criteria. If we want to hone in on, you know, which criteria, like similar we did with the competencies that are included in the qualification standards and the proficiency levels. We can take this a step further, and you know we have our matches. So now let's really focus on those screen out the screen out elements. As we stated, this model is the closest to skill space, so that screen out criteria for each of the wage grade series can help us to, you know, hone in, focus, be more precise as it pertains to the criteria that we're going to point to in updating the standards, so those are my thoughts. Adam, you want to chime in?
+
+Speaker 6 14:50
+No, sure. Because I mean, you're you're really talking about like fundamentally changing the qual system for wage grade. You know, getting this specific, like you know, currently it's it's very open, and they select. You know, there's some mandatory selections, but you know, again, it it's open to them based on again their job analysis, what they what they find is critical.
+
+Speaker 1 15:22
+We don't want to lose that part. We just want to give them a little something extra.
+
+Speaker 6 15:26
+Well, I mean, but we could could we give them access to this versus again baking it in for the class of qual standards because this would be again for them to hone in and make you know more their you know their technical selection.
+
+Speaker 1 15:44
+a possibility where we can include a link, and they can leverage this data and information as part of our tool, our automated tool, where they can design their jobs and identify the evidence. I know in the past that we've had these conversations with agencies. The one thing that they really will need, and we knew that we needed to create a library of sorts, and this represents a library and a breakdown of the skill sets. So, in knowledge KSAs, right? So we we could do that
+
+Speaker 6 16:23
+because you know because to me like one of the things that that's lacking and we don't address it in any especially you know the new class fall standards and stuff is they have a hard time mixed series mix grade again they want to just simply word match to again whatever the position is classified as, which is usually the highest grade you know level work, but not necessarily match the goals to the position. It matches the goals option, match to the occupation, not to the position, and there's that lack of them tailoring it.
+
+Speaker 1 17:06
+Right. So
+
+Speaker 6 17:07
+I'm always hesitant to give them too much because you know the word match. They just they want
+
+Speaker 1 17:14
+to give them the criteria to actually do this the right way.
+
+Speaker 6 17:18
+Yeah, they lock in on that. You know, because anytime you, I think we take the if we if we ever take away the requirement again that they do an actual job analysis, unless we you know start controlling how every agency is built, then an HR specialist is an HR specialist, and people are like you know we can just slot people wherever, and they're all interchangeable. You know that that's one of the hard parts of our system is that position management is is just such a wild west.
+
+Speaker 1 17:51
+Yeah, I have thought about you know this effort is all about giving them the tools, the resources, the training that they need in order to execute the correct way, and so as part it's part of our automation with our skills tool, I was thinking the public-facing version of that, the job design would include that element because this information would be available to them, so they could design their jobs, or in fact, just do a job analysis as part of that job design process. So those are on the table.
+
+Speaker 6 18:31
+Yeah, because like you know, again in the in the GS, we have if it's a supervisor, you're not requiring any supervisory competencies. It's recommended in wage grade. If it's a leader or supervisor, there's mandatory items that have to be like have to be
+
+Speaker 1 18:49
+absolutely
+
+Speaker 6 18:50
+taken into account. So, like you know, if we move, if we try to make them too close to each other, we have to be consistent across. You know.
+
+Speaker 1 18:59
+Yeah, I think we can put the guardrails up, and we can give them the tools as well. And that way, we can get them more so uniformed. You know, they'll still have their flexibilities, but they're applying the criteria and using it appropriately. This is exciting.
+
+Speaker 2 19:23
+Thank you. So I have the results for three series. I will email it to the team later today, so that you guys can take closer look at it.
+
+Speaker 1 19:36
+Yep, this will be fun. Thanks so much. Really appreciate it.
+
+Speaker 4 19:41
+That's great because I do think moving forward, you know, Adam had some really good points too, and so as we work on the first one, I think us nailing how this information can go into the final standard or how it's used, we'll want to make sure we kind of nail that down before we get too far into it, because we are finding and going back to some of our you know cycle three things that that the evidence that we gathered to support the competency has evolved a little bit, and so we're kind of redoing some things. And so this, if we can nail this before we start moving forward, it will help us later to not have to recreate things.
+
+Speaker 2 20:33
+And and quick question for you, April: Did we finish the 3566, and 4754 that we had.
+
+Speaker 1 20:42
+You were reading my mind.
+
+Speaker 2 20:44
+Yeah, because I did. I already did for those two. I have those two already done.
+
+Speaker 1 20:49
+Great, great, yeah.
+
+Speaker 2 20:51
+So this can be a good way to check that whatever we're doing is also similar to what the thought process was when we worked on the standards.
+
+Speaker 1 21:01
+I would like to compare what your analysis or what we have currently.
+
+Speaker 2 21:05
+Okay, so the mailable sign is going to have for 3566, and 4750.
+
+Speaker 1 21:12
+Yes, that'll be wonderful. Fantastic. All right. So everyone gets to chime in, and your input comments is greatly appreciated as we move forward. So we can get on one accord, right? Get this nailed down. All All right, so data science team, I responded to your email today, right before this meeting, right, literally right before this meeting. Do we want to discuss that feedback on the positive education?
+
+Speaker 6 22:00
+Yeah, absolutely.
+
+Speaker 1 22:03
+All right, let's go back to my email. Yeah, I had so many balls up in the air trying to take leave last week. Thanks for catching that. That's serious swap. Um, and your questions regarding the materials. Let me know if there's anything. I did point to members on the team, like Leah. I pointed to you for the administrative and management group calls for the competency analysis work. There for any follow-up questions.
+
+Speaker 5 22:43
+Okay.
+
+Speaker 1 22:47
+And so the taxonomies, the classification, the draft supporting policy are located on the RCRQ team's channel. They should be in the final folders. They could be in the series folder, not the final folder, but they're all housed there together.
+
+Speaker 7 23:07
+Okay.
+
+Speaker 1 23:10
+The 3308 tests. I did attach the pipeline. This is some of our earlier work that we did that includes the criteria. So, like the 3308 test criteria and the other criteria that we actually use for making decisions about positive education requirements, retaining those or eliminating. So that's included. The I'm going to skip over some of these because I think I've already answered those. The casts or the competency workbooks; those should also be included in the final folders for the series. But the I/Os, each pod's I/O would be the point of contact for those.
+
+Speaker 6 23:54
+Okay.
+
+Speaker 1 23:58
+And for Namdi, I recall a summary of all the series that included whether or not they had IORs. I'm trying to remember the name of that spreadsheet.
+
+Speaker 2 24:13
+I think the the working document. I believe is
+
+Speaker 1 24:15
+that the working document. Okay.
+
+Speaker 2 24:17
+The working copy.
+
+Speaker 1 24:18
+Okay. Can you share that One again with the and Josh, you may have never. This is earlier on, so you may not have seen that one.
+
+Speaker 5 24:31
+And April, I integrated that into that RCRQ status project.
+
+Speaker 1 24:39
+Yeah, I'm trying to remember all the movements. My head was like, "Oh my goodness, overlook." So Jasmine,
+
+Speaker 2 24:47
+Jasmine, maybe yours is going to be more current than what I have in the working document, because I think you did pull data from that working document. Do you want to share yours? Because I have mine, but you can share. I think yours is cleaner and has everything all put together.
+
+Speaker 5 25:03
+Yeah, he has a year,
+
+Speaker 2 25:04
+column I, but you can share, Jasmine.
+
+Speaker 5 25:10
+Okay, I'll do that. But what I'm what I built off of was this one. So in the the dashboard, you can look up the series, and it'll tell you if it's an IOR, the clause, what it was revised, the issue date, standard, all that. So it's just this in dashboard form.
+
+Speaker 2 25:38
+I will forever keep this date because it was a shutdown memory. The longest ever, right? All
+
+Speaker 1 25:54
+right. So the R's, the taxonomy files, of course, those are those are in the series folders as well. So, hopefully, I answered all your questions, Josh. No, thank you so much.
+
+Speaker 6 26:13
+Sorry, and still, you know, still trying to get up to speed on where everything's at as well. So,
+
+Speaker 1 26:19
+it's a lot of moving parts. So we get it. All right, so excited about the positive education or the standard, the qual standards, those updates, and there'll be more to come there. But this is all really cool. Very excited. work. Happy to have such a dynamic team, right? Bring all these skill sets and expertise together. So, anything we have not discussed. All right, we get two minutes back. Thank you so much, and we'll be looking out for emails and follow up. Yep.
+
+Speaker 6 27:13
+Thank you. Thank you. Thank
+
+Speaker 2 27:14
+you all.
 
 Transcribed by https://otter.ai
