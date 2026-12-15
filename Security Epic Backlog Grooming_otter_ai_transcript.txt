@@ -1,0 +1,508 @@
+Speaker 1  0:04  
+Any questions? Any thoughts?
+
+Speaker 2  0:18  
+Yeah. Sorry, I'm just thinking about yeah, yeah, yeah. No, yeah. I think what this boils down to is an entra the named entra admin. Sorry, like you want the ability for someone on the entra side to see what rules are granted, and we we actually like if you look at the RBAC design, there's two types of administrators. There's people on the program side who would manage documents and be able to see that side, and then there's also like administrators on the platform side, which I'm kind of calling like platform operators. And so those would be able to see the debug traces, any monitoring views, teleop views, configuration. But I think what we need here, right, for pilot is just like who is actually going into Entra. So it's it's the the name is important, and I guess like the question is, is that something? I think this is the same question I asked. Is like right, like if if it's through the Entra side, then we would probably just need to like, I assume get their sign off and like their availability. That's that's part one. The other part is when you say Langfuse, it's like what is the what is the RBAC design for other services like Langfuse outside of the application? And I think that that might be a good thing to work through during the workshop because there's. Yeah, I I assume that's probably a good thing to just design out.
+
+Speaker 1  1:54  
+Okay.
+
+Speaker 2  1:57  
+But easiest would probably be we just like finalize that design during AWS to make sure that like there's a named owner on the enterprise side.
+
+Speaker 1  2:07  
+Okay, we'll have to check and see if we have time during the workshop to get that far. Okay, would it be would it be better to split out a separate story about hardening lengthiers.
+
+Speaker 2  2:27  
+Yeah, I mean, my my read is like the stories. If if we want people to be able to pick them up and act on them, we just need to like make sure that the sorry the design is like defined.
+
+Speaker 1  2:45  
+Okay. Is the one way that I thought about this is it's almost like you could do. I mean, you could ask Codex to help you to even to to do a review of the existing deployment too.
+
+Speaker 2  3:09  
+I mean, the way that anyone's going to access this is going to be through Entra, right? Like even even if LangCues is hosted somewhere, then they would be signing in through Entra, I assume, to to go to AWS like this AWS deployment. Um,
+
+Speaker 1  3:20  
+yeah, we just need to be assured that that's the case. That's all.
+
+Speaker 2  3:26  
+Okay.
+
+Speaker 1  3:28  
+This may be really simple that we can say, "Hey, we trust our design. We feel that we've hardened all of the components, and everything is running through Intra, and we're confident." This could be just a research and documentation task.
+
+Speaker 3  3:46  
+Okay.
+
+Speaker 1  3:55  
+This may not be an optimal one for us to immediately size. What's your what? What's the complexity feel like on this one is this uncertain and really hard, or is this something that feels like a simpler one that is just research for a day or so and document some things?
+
+Speaker 2  4:14  
+Yeah, I think this is probably not sizable until we know the design of the like requirements.
+
+Speaker 1  4:22  
+Okay.
+
+Speaker 2  4:26  
+Like I don't want to overcomplicate it, but I think it just depends on how we do it.
+
+Speaker 1  4:32  
+All right, we'll come back to that one. Okay. Let's see if we can get another one that's better formed that you guys can follow. So this next one is enforcing call and patient ownership on the server. So this one's in the form of a rep. So as a representative, I want every request checked against my role, client, program, and call assignment, so that I can access only the calls and patient information that I'm authorized to handle. So, you can think of this almost in my mind. I think of it as this is a test that needs to be performed at the appropriate time. I don't know that we're ready to do this because we haven't gone through the AWS workshop. We haven't proven concurrency yet. But really, the test that you would have to do with this is to have two different representatives with assigned calls, and they could be synthetic patients, right? We could be working off of the Salesforce demo accounts. I forget the names of the the patients in there, but they're like these test patients that are in there, but you would be working two calls in parallel, and so there's you know when either representative requests others protected records or stream directly, the server denies access. So, the idea there is that you can't get the things that you shouldn't be seeing. So this is like a concurrency test. Is basically what this story is about. So, any questions on this one or the scope? So, this was specific
+
+Speaker 4  6:10  
+to the UI. Yes,
+
+Speaker 1  6:12  
+to the call companion UI.
+
+Speaker 4  6:15  
+Yeah. So, this is like
+
+Speaker 2  6:19  
+a test case story. Yeah, I was gonna say is it seems like it's a matter of just running through and testing this.
+
+Speaker 1  6:26  
+Well, and fixing it if there's where where where
+
+Speaker 4  6:31  
+is those assignments being done for the representatives? Like, where is that? Is that are we storing that or is that only stored? So it's
+
+Speaker 2  6:42  
+all an intra. Yeah, so there's like security. Yeah, the way that the way that the design works right now is there's an intra group for every combination of program and role. So there's like a CSR Galderma security group. There's like a CM, and you can be like a person can be in multiple groups if they need to, but this way like you get the granularity you need to, and it's it becomes just configuration.
+
+Speaker 4  7:12  
+I see.
+
+Speaker 2  7:14  
+Yeah, Alan, this feels like a test case. Is yeah, I think that's my sense as well, and so I think it depends on how you want to do the sizing for this. I guess. Yeah,
+
+Speaker 1  7:29  
+yeah, I'm flexible on it. I mean, if we don't, we don't really have a baseline now. So you guys can pick whatever you think you want to just say this is in the middle.
+
+Speaker 4  7:39  
+But isn't this one? Doesn't this one have a dependency on the previous ticket?
+
+Speaker 1  7:45  
+It probably has a dependency on multiple tickets. I think that are part of developing the app to make sure that those are in place before you can run this. This is not something I think we'll do next week because I think you've got to prove live calls going through the system and everything before you start testing this concurrency stuff. Yeah, another one is like, you know, we have separate intra ID groups for the program admin versus the call center rep. So, what happens when you try and have a call center rep account call a program admin function. You know, that's the type of. It's just testing here. Does that make sense?
+
+Speaker 5  8:32  
+Also, when we're figuring out what the points are, the dependencies don't have anything to do with the points? I mean, they have to do with the work, of course. And since this is in the background or background backlog, you know, we can pick a basically for right now while we're figuring things out, just a small, a medium, or a large. I mean, we should be able to figure out which one of those this looks like, and then as we get better at it, and also as we pull it into an active sprint, we may know more then and say, "Oh, this is more difficult." We can change the points then. It's not set in stone. We're just trying to get a general idea. So, whatever you know, if this is a big deal or is this a little deal, or is it a medium deal? That's why don't we just start with those and see how we go from there. So, any thoughts? Nobody wants to offer a small and big. Can we just
+
+Speaker 1  9:50  
+make this one like I think we've got 1235. Where would you guys put this in the? Well, I'm just trying to. I'm just
+
+Speaker 4  10:02  
+thinking in forms of steps on how to accomplish the acceptance criteria. So, to essentially, assuming the previous ticket is set up, and we're able to, so assuming everything's configured. Um. Two reps. I mean, if everything's configured correctly, this is just a testing scenario where we're just running two. So, I mean, I would say somewhere between like a three or four. I mean,
+
+Speaker 1  10:39  
+yeah. Let's start with the three on it, and then we can compare and contrast it with the other ones. But again, highly
+
+Speaker 4  10:44  
+dependent. This is highly dependent on other things being set up.
+
+Speaker 1  10:49  
+Yep. All right. Let's go to the next one. The next one. This is another one that I said we needed for pilot. And we can talk through that if you guys have concerns on it. This is as an access reviewer, so think of that as like a security person, like Aaron or an admin, like Jordan, is reviewing this stuff. And so they want to review all the call companion grants and record and record removal decisions, so that when people leave or change roles, to think like, hey, we just hired two new call center reps and we're adding them to the Galderma program. We want to be able to to see, hey, we added these people; they are added to this role, and then if two people leave, we want to be able to see, hey, we removed them out of the Galderma program. Maybe somebody got a promotion, and now they're a team lead in the program, and so we want to move them up to a program admin before they were a case manager, something like that.
+
+Speaker 6  11:59  
+Alan, just the the phase one of this Galderma pilot is just for two reps, right? So why is this relevant for phase
+
+Speaker 1  12:08  
+one? We need to be able to see who we provisioned in production for the system.
+
+Speaker 2  12:14  
+This is like an intra auditing thing, right?
+
+Speaker 1  12:17  
+You are correct. That's what I put here. Is I think Microsoft identity calls can fulfill the story. I think that intra ID might be enough, you guys. There's no app work, but I just need your assurance that that's the right way that you want to do it. There needs to be some level of auditing, and it may be already in place with IT request tickets that'll go in, and the intra ID logs may be enough to fulfill this one.
+
+Speaker 2  12:47  
+Yeah, all the all the security auditing as much as possible should be intra. Like intra should be the source of truth. I like one one question with this, Alan. Just like follow up on what Pang Yu is asking is, are these coming from a set of like HH or what is it called HHS or like HIPAA guidelines for these, especially like the auditability ones, or is there like a source for these requirements that?
+
+Speaker 1  13:13  
+Yeah, you're correct. They're all related to HIPAA, and then long term, it's just RX would like to get a high tech certification, but we're not there yet. That's something that's a goal for next year to start that journey. But we need policy and documentation for all of these, especially for access level changes that we're making for any of the call center reps. So, yeah. So there needs to be an ability to say, "Give me the complete population of call center call companion grants that have been who has what." IT and security can approve and do an audit periodically, which could be as simple as do a report out of intra ID. A reviewer follows the procedure and does a sample audit. So and then we simulate departure and change. Yeah, I think we should
+
+Speaker 6  14:15  
+have the tooling for an audit to be conducted here based on everything. I I believe what what needs to be done in the audit is basically access log, right? And and so like we, so this can be done like manually every time we do a review. So like that satisfies the basic requirement. You obviously want like tooling on top of it for the long run, which you know can be built over a period of time, especially involving AWS and you know IAM or access control, I think. I think we might want to track like tooling on a separate Jira board as well. But but for here, you know, just in terms of like you know basic access review capability, we should have a manual way of doing it. I just just want to kind of get a sense of whether this is a you know critical blocking item or something that can be satisfied as long as the documentation is there.
+
+Speaker 1  15:07  
+No documentation is nothing. We need to validate it. You know, this could be as simple as having a quick conversation with the security team, either Terry or Aaron and Jordan from an admin side. I think it could be a quick, you know, 30-minute conversation of: Do you have everything you need to be able to see who's in what intra ID groups, and can you report on that if we want to do an audit? And if they say yes, then we're done. I would recommend that I don't want to build a bunch of audit reporting inside of the call companion app. I want to depend on the third-party tools for this.
+
+Speaker 6  15:51  
+Yeah, it's just a matter of like what is a long long-term audit tooling that you want to use, and let's make sure the logs are available for it. Like you know, like installing a CM, for example, right? Like have a way of dumping this log over.
+
+Speaker 2  16:05  
+I I think it's just an intro thing, from my like understanding of this. I mean, it seems like we just need someone from intro to just be like, hey, I will own this and like the auditability of this. I assume that like that's not us, but because because even if we try to like, you know, if even if we try to own this, we're not going to meet whatever criteria is there. So it's probably better if like someone from Entra can just be like, hey, okay, these are the requirements, and then this is who's going to own the auditability, and this is how they would audit it if they need to. But I assume that all or that infra has to be in place at Sysdarx already, right? Yeah, that's exactly doing extra audits. That's
+
+Speaker 4  16:43  
+exactly what I was just about to say. This has got to exist already, in some shape, form, or fashion. So the the question here is then, how are we tapping into that, and how are we utilizing it, and how is that mirroring what what they're seeing on what current state versus the the UI state, but I would imagine this is already in place.
+
+Speaker 1  17:09  
+Yeah, yeah. Is this easier than the last one?
+
+Speaker 4  17:17  
+I mean, I don't see why you can't do both at the same time. Really, while you're doing that that testing right there, those two scenarios. Because basically, these are just scenarios. You're just trying to do a check mark to say, "Yep, okay, it it meets the security requirement." So, I don't know. I'll leave it up to the rest of the group. But I think the last two tickets can be run at the same time.
+
+Speaker 1  17:40  
+Yeah. I mean, honestly, it feels like to me this one is pretty simple. It's mostly a conversation that just has to happen with Jordan and with the SecOps team.
+
+Speaker 2  17:54  
+Do we just sign a label to all these that it's just like we need that we just want them to just kind of sign off on us. Yeah, I'll put
+
+Speaker 1  18:02  
+it. I mean, that's that's what the deliverable is for the story when we when we do it is just to get their sign off and say yes, they're good with it. This one should be really quick. I'm hoping you guys will say this is like a one. It's just go talk to a couple people and we're good.
+
+Speaker 2  18:21  
+Is reasonable.
+
+Speaker 1  18:24  
+Okay. Are you guys okay if I do that? Make this one a small
+
+Speaker 2  18:33  
+one. Yeah, okay. Yeah, I'm okay as long as it's like clear that this isn't something we are like really owning here, right? Like, it's someone from Entra is going to be the one doing this audit, so it's okay to like have a conversation with them and get sign off. But yeah,
+
+Speaker 1  18:47  
+correct. All right. So the next one is this one may already be done. I'm not sure. So this is expiring sessions and revoking active access. So as a security admin, I want sessions and live streams to end when they expire. So, and I did not specify in here what the idle time was. It would be nice for the configurable. Yeah,
+
+Speaker 2  19:15  
+it's configurable. Yeah, we we did it as a 15 minute default because you had mentioned that before. We can configure it to be something else, but this is either done or if you want to enter it. Yeah,
+
+Speaker 1  19:27  
+currently it is 15 minute defaults activity timeout. Okay, perfect. And then an idle session expires after you reach the limit, and then QA active exercises inactivity tests it and verifies that if you try and use the app after that, that it does not work and you have to reauthenticate. So that's the goal of this story. Is in theory, I think you guys have already implemented this. It's just a testing story to verify that it's working, and if anything doesn't work, to fix it. Any questions or thoughts on this one? Easy or hard? How would you compare it to the other ones we talked about?
+
+Speaker 2  20:43  
+I think this is like a mixture of the application work and then a QA test case. The application work is done, and then the QA test case is like where the limits are. The
+
+Speaker 4  20:57  
+app's being hosted in in AWS or is it in Azure?
+
+Speaker 1  21:04  
+AWS.
+
+Speaker 2  21:04  
+AWS.
+
+Speaker 4  21:06  
+Okay.
+
+Speaker 1  21:15  
+How would you size this compared to the other one? Is it about the same, or is it more complex?
+
+Speaker 3  21:29  
+is probably
+
+Speaker 1  21:30  
+where we need to make everybody hold up their fingers for how many. Yeah,
+
+Speaker 5  21:33  
+that's the planning poker will help. So everybody, yeah, put their thing.
+
+Speaker 1  21:37  
+Nobody, nobody wants to speak. It's hard when. I mean,
+
+Speaker 5  21:41  
+it's okay, guys. Throw something out there. It's all good. Yeah,
+
+Speaker 4  21:46  
+I mean, again, assuming everything's in place, these should just be defined test scenarios that we run through and test cases. I would, for each of these ones that you're looking to just check off, there should be an attached test case assigned to each
+
+Speaker 1  22:00  
+one. That's right. That that would be the way to you know for each one of these, just go create the test cases for it.
+
+Speaker 4  22:06  
+Yeah,
+
+Speaker 1  22:07  
+I would love it if I mean that's one when we get the CICD pipeline really working. It'd be even better that we could automate the tests, right?
+
+Speaker 4  22:15  
+Yeah. So I would add that into the acceptance criteria. That the goal for each one of these is get a sign off and an attached test case need to be attached to the ticket once, so we can move it to done. But as long as the test case is clearly defined and the and the people involved are there. This should be minimum effort, at least on my part, or at least my thinking. Because again, these are just checkoff test test cases.
+
+Speaker 1  22:48  
+Yeah. You want to size this as one or two? Do you think it's harder or easier than the last one we talked about with the intra ID?
+
+Speaker 4  23:01  
+Um. You know, I'm thinking like I don't know, I'm thinking like two maybe.
+
+Speaker 1  23:07  
+Anybody disagree? All right, good stuff. Next one is 359. So for this one is this is cross site request forgery. That one popped out when I ran a security audit across the code. So the idea is, as a signed in user, I won't call companion to verify any requests on the server side that are coming in, so that another website can't make changes there. So it's it's basically running through and CSRF is like one of the OS top 10 for web apps, and it's simply on the the server side to defend against that. There's some standard operating procedure practices that you can implement there.
+
+Speaker 2  24:06  
+This feels like the same as once before. There's application work which should be done unless you found an issue. There's a QA scan that you're saying needs to happen. So there's like an attached test case. So if we're grouping those together into one story, then we could apply the same sizing as we did the last one. But I think I'm just echoing Josh's point that you know there's a mixture of two things
+
+Speaker 1  24:30  
+here. That's correct.
+
+Speaker 2  24:33  
+And I assume that like the testing, we you know you you need to group before handing it off.
+
+Speaker 1  24:43  
+Okay.
+
+Speaker 4  24:46  
+Yeah, these all kind of feel like just QA test case checkoff list here. So,
+
+Speaker 1  24:52  
+yep, you guys are getting the idea. It's going to be a lot of that with these security ones.
+
+Speaker 2  25:00  
+Let's just give it like two. Yeah,
+
+Speaker 1  25:02  
+I had a feeling you'd say it was just like the last
+
+Speaker 5  25:05  
+one. Yeah, yeah.
+
+Speaker 7  25:07  
+Question for the group: Should we maybe pivot? Like, if some of these are, should we quickly just go through them at a high level and see which ones are more like check of the box, and then which ones require maybe a deeper chat? Because I wonder something like I look at like 368 for instance, and that to me feels like a longer conversation. Agreed.
+
+Speaker 1  25:27  
+I was saving that one for last because it's going to be last. The reality is we're not. We maybe we do another grooming session in a week or so, or maybe later. We can go through some of these, Harry. Let's see if we can fast track it real quick. We're get we're speeding up. So no, I think we
+
+Speaker 7  25:45  
+are too. I said I think we could probably send a quick like offline kind of like these are the ones that we think are like pretty check of the box testing, and then we could go back and forth. But just while we have everyone, because I know Mark was like it's really hard to find everyone's time. Like
+
+Speaker 1  25:57  
+yeah, yeah. So the next one is enforce offhanded encryption on application and provider connections. So, this is basically every applicable HTTPS endpoint needs to be TLS 1.2 or 1.3. We need to make sure that the the app is rejecting anything from lower TLS versions; those have been proven insecure. So, in theory, if the app server container, I don't know what container were you guys using right now. It was I hadn't used it before. Do you remember, Anish? It's not jetty. Which container?
+
+Speaker 2  26:43  
+Oh, Engine X, and then it was Caddy at first, and then Engine X. Is that?
+
+Speaker 1  26:51  
+Oh, Caddy. That's what it was. And we put the we put the Engine X in between, right?
+
+Speaker 2  26:57  
+They removed Caddy. It's just Engine X now.
+
+Speaker 1  27:00  
+Okay, even better. So this may be a really quick test case then to to say, hey, I can't. It actually probably if we run like one of those SSL reports on it, it'll it'll test this and tell us, hey, I can't use the older TLS versions.
+
+Speaker 2  27:18  
+Yeah, I think this this also to me seems like a test case because I assume they're going to need to do just like a scan against this. So, the question is, how do you want to do the AWS scan? Like, to me, that's like the.
+
+Speaker 4  27:35  
+So this wouldn't be CloudWatch, would this not be CloudWatch?
+
+Speaker 2  27:39  
+No, CloudWatch would be for like monitoring logging. Okay, this is for we would need like AWS would need credentials at different services, which is pretty easy. I think it's just Terraform to make sure there's like certificate exchange,
+
+Speaker 3  27:53  
+and then
+
+Speaker 2  27:53  
+I think the telephony team we just need to work with to see like, hey, what does the stream look like and is it TLS? I think that this seems like it's because because there's like a few things where it's like cross team dependencies here, right? It's like difficult
+
+Speaker 3  28:08  
+for me
+
+Speaker 2  28:08  
+to just say like a sizing. I think that for the work we need to do, which seems like coordination and just like writing a test case, this feels like a two. But
+
+Speaker 1  28:18  
+yep, I am not surprised by what you're saying there. That's perfect. Show more details. Two. This is another one that should be pretty quick. I hope. Right. This one is more complex. I feel like it's as a privacy owner. I want SecOps to review where Call Companion sends and stores data, so that every use of protected health information is appropriate business purpose.
+
+Speaker 3  29:00  
+So the idea is,
+
+Speaker 1  29:03  
+yeah. So the idea with this one is to review a data flow.
+
+Speaker 5  29:07  
+We can use
+
+Speaker 1  29:07  
+the architecture diagram for that, but we do that with SecOps and with Aaron to talk to them about what we're storing where. And the key thing here is SecOps reviews it. This is the sign-off item that you're talking about in each. Yeah, it's like probably
+
+Speaker 2  29:30  
+this is a sign-off thing that we we're not controlling. Then like maybe we size those one or two. I mean, Alan, I guess from your perspective, is the use of having these stories so that we can have this like just audit for other teams. Yeah,
+
+Speaker 1  29:42  
+yeah, we we have to do work to go talk to them and get them to check the box and say you're good to go. So
+
+Speaker 2  29:49  
+yeah,
+
+Speaker 1  29:50  
+this is work. I know that it's not like writing code work, but it's work we have to do as a team to be able to say this is good. Does that make sense? I mean
+
+Speaker 2  30:00  
+that makes sense. I'm just wondering how we make this easier on ourselves. Like, is it just like creating a test case list from the stories and then sending it, or like having conversation with them? Yep, that's exactly it. Okay, so it feels like a two as well. It's like the same thing. Yeah, yeah.
+
+Speaker 4  30:18  
+Are we grouping these tickets in a way where we have QA sort of sign off tickets and then we have build tickets, like actual development tickets.
+
+Speaker 1  30:29  
+There's a separate epic that has all the build tickets.
+
+Speaker 4  30:34  
+Oh, okay. So we're just in the security epic. Okay.
+
+Speaker 1  30:37  
+Yeah, we're just in the security epic right now. Anish and Vib have laid out a ton of tickets on the actual implementing the app. Okay.
+
+Speaker 5  30:46  
+Yeah.
+
+Speaker 1  30:53  
+362. You guys, this one. I'm not so sure about. It says, as a representative, I want actionable AI suggestions checked against an authorized evidence for my current patient program, so that I can rely on guidance that applies to the call. This one might be solved by design. I
+
+Speaker 6  31:19  
+also don't think it's worth. I also don't think it's worth wording it in this way. I mean, we're we're creating suggestions, and that's part of the feedback we want to get, right? So this is sort of like I want your product to look pretty. So I I would highly recommend we remove things like this.
+
+Speaker 1  31:38  
+QA separately test conflicting instructions. Yeah, the only thing that I see in here is that the idea that QA could separately test conflicting instructions embedded in caller speech to try and break it.
+
+Speaker 4  31:58  
+So would this involve Like the LLM's suggestion to also include some sort of cited source. Is that what I'm understanding here?
+
+Speaker 1  32:10  
+Mm-hmm. Correct.
+
+Speaker 4  32:16  
+And are we are we doing that today? Is that built today, or I don't know. I don't think it does that right.
+
+Speaker 1  32:29  
+I don't know if anybody is answering that one. Yeah, I think the only part of this that's really executable here is if we wanted to have like some QA tests that are like negative tests to try and. I guess
+
+Speaker 4  32:46  
+where I struggle with this one, Alan, is is that this is for QA, but in real time when the when this thing's out in the wild, actually doing this, do we actually want to include additional information for every turn suggested to include a cited source, I just feel like that would be confusing to the to the operator.
+
+Speaker 2  33:07  
+I 100% agree with Josh. I'm just gonna add, like by design, this is handled. Like we we don't show suggestions until unless they have like citations, right? With the program doc CRM, that was like from the very beginning, and then I mean, to Josh's point, right? We don't need to show this to the reps. I think I have a fair amount of pushback against like this kind of story being in a security story, unless it's like coming from a specific like HIPAA guidance. But I guess, yeah. It it feels like we're we're mixing something.
+
+Speaker 1  33:45  
+Yeah. No, I think the AI red team testing will cover this one. Um, this one may be similar that you guys say it's no big deal. That I know for pilot we had in the design that we said it must be read only into Salesforce for the pilot, so there we may. I guess that's a question for you guys. Do we want to test that and validate that with piling settings enabled? A representative who has Salesforce write permission can complete only reads that we don't have any writes into Salesforce. Do we need to do this or not?
+
+Speaker 2  34:26  
+I don't think we need. I mean, we. This is a test case. We can market it to if we want to be really safe. Stevington, disable right tools from the MC Group. But
+
+Speaker 1  34:38  
+all right, I'm gonna say low priority on this one. I do think it's lower priority, and then we said two and and ask Steve if we can control an MCP. Okay. All right. That that one's lower priority, and eventually we do want write access into Salesforce. So, um, this is a as a security administrator, I want each service to retrieve its own approved secrets from AWS Secrets Manager today they're not they're stored I think somewhere like SQLite or something
+
+Speaker 4  35:26  
+okay so this is just about setting up secret Secret Manager
+
+Speaker 1  35:32  
+that's correct setting up Secret Secrets Manager for all of the secret storage and do a rotation exercise is the other one to be able to prove that hey nothing breaks if we rotate a secret
+
+Speaker 4  35:48  
+makes sense
+
+Speaker 1  35:49  
+because who knows if we're gonna get something happen that should be pretty easy to test yeah and so we need to test being able to rotate too
+
+Speaker 4  35:58  
+that's this is super simple yeah all you have to do is just set up the service, create the keys, and then hook them into your app. That's it.
+
+Speaker 1  36:07  
+Yeah, we have to update the app to use them. That's the other thing. How would you guys size this?
+
+Speaker 2  36:18  
+I mean, hate to say the same thing again, but this feels like getting service manager up should be in the infra story in AWS. Like getting secrets manager set up, the completion criteria is this rotation exercise or like the QA audit. So it feels like it's it's yeah. I'm not sure how you want. I, I'd say that like getting secrets manager set up. I was kind of.
+
+Speaker 4  36:47  
+I would assume this ticket, and
+
+Speaker 2  36:48  
+then like.
+
+Speaker 4  36:49  
+Yeah, I was going to say that that this is, I think this is a a theme throughout the. We're assuming that these services are already in play right now. We just, we're just assuming the configuration is there. So, my understanding of this ticket is secret manager is already set up for us. We just have to go in there, implement our key, and implement the rotation, and incorporate those in the app, and then test, and then run our test case.
+
+Speaker 2  37:14  
+Okay. Yeah. So maybe you could just put it to I guess third lots.
+
+Speaker 5  37:18  
+Yeah. Yeah, and then we're almost done, you guys. Yeah, I was gonna say we have 10 minutes left to keep you honest to see if there's any big big items you want to address.
+
+Speaker 1  37:31  
+Produced protected reviewable security audit records. So this is as an auditor, I want to be able to reconstruct sensitive access and Actions. So, the idea is to perform a bunch of actions and to be able to report out, you know, who took what actions in the system. I don't know if we need. I'm not
+
+Speaker 4  37:58  
+completely following this one.
+
+Speaker 2  38:00  
+Yeah, this is a mixture of some of the others, so maybe we could just call it two, and then it's the same test case. Like what? Like what
+
+Speaker 4  38:06  
+specifically are we testing here? I I don't I'm not understanding. I
+
+Speaker 2  38:10  
+think in the last 10 minutes, I'd really love to get to the red teaming if that would because that that feels like high value decision that we should make. Yeah,
+
+Speaker 1  38:19  
+let's do it.
+
+Speaker 2  38:22  
+So yeah,
+
+Speaker 4  38:25  
+red team testing. Okay.
+
+Speaker 1  38:28  
+So this is the the pen testing and the AI red team assessment. I've done them both before. So the way I've set this one up is to work with security and Aaron to get owners, scope, environment, and cadence documented of what we want to do. Put together a plan for what's going to be tested, a scope of what we want tested. We can try. I think we need to negotiate internal versus external testing as well. Whether we'll do it internally to start before we turn it over to a third party. At some point, he's going to want a third party to assess it, but it may be worthwhile for us to do an internal test first. What are your thoughts on how you would like to do
+
+Speaker 6  39:23  
+it. I I've been looking at some of the the checklist items. I think you know some of the test cases against those will be part of the you know the test case, the final test case itself, right? So I feel like this is the final you know hey or like some of the earlier tickets are like there's a checklist of controls you want to validate, and here's a list of test cases want to execute against those controls, and you know I think we should just do it one in one go. It's it should be an internal test to begin with, at least to get you know Aaron on the side of like okay this is okay for a two two pilot you know a two person pilot, and then we can expand on that, and I think finally you need to, you know, if you want to have an external, you know, red team testers, that'll be good. But like, it should be part of your general cloud testing. It shouldn't be like an app specific testing. I haven't seen any red team who knows how to test AI applications specifically. It's usually just general purpose security audits, right?
+
+Speaker 1  40:21  
+Oh, interesting. Because I just worked with a vendor a few months back before I got to AssistRX. That they were pretty skilled with it. I was using Stryker AI. Were they doing like
+
+Speaker 6  40:32  
+prompting? They were
+
+Speaker 1  40:33  
+properly correct. Yes. So they were. They were. They were doing pretty well. At least it felt that way to me.
+
+Speaker 6  40:41  
+I think. have some negative experience.
+
+Speaker 1  40:45  
+Okay, fair enough. Fair enough.
+
+Speaker 2  40:47  
+I I think kind of getting into it, like just the reason why we're probably saying this, like Fang Yu and Harry and I, is like, you know, this pilot with two reps, we're estimating on the order of 100 calls per week. The prompts are controlled in Code the information that someone would need to provide, like the amount of, like the if you just think about like this as like a risk mitigation thing, right? Like, what is the risk in 100 calls that someone's going to be able to say inputs that land into a CRM or that land into it? It feels, it feels almost infantism, really small, and so kind of not like trying to push back on the importance of this. But
+
+Speaker 1  41:27  
+no, I don't. I would kind of. We have to have. Yeah, this is a phase two. Yeah, this is a phase two. Right. Yeah, I agree with you on that. Is that
+
+Speaker 5  41:36  
+is that sorry? Is that due date of January 15 inaccurate or just a placeholder?
+
+Speaker 1  41:42  
+Uh, I didn't put a due date on
+
+Speaker 5  41:46  
+it. Oh well, it looks like it's
+
+Speaker 1  41:48  
+that's for the whole epic. Oh, that's your that's the
+
+Speaker 5  41:51  
+that's an initiative. Okay. Yeah. Um, the only reason I asked is because I'm meeting with Jason this afternoon, and if I needed to tell him anything to get ready, I could.
+
+Speaker 1  42:02  
+Okay. Yeah, I feel like this one probably doesn't have to be there for the two rep pilot. At some point, we have to do it though, and we can start the conversation. Let's Anise. Let's corner Aaron at some point and kind of talk through it this week. Of when is the appropriate time to do it, and does he want to use a vendor, or will he let us do it internally? The first pass, something like that.
+
+Speaker 2  42:32  
+Alan, are we like if we define these and we we are able to like negotiate the scope here? Is are are we blocked on Aaron signing off. Like, is he going to push back on the the scoping and like what's what's blocking pilot, or is it?
+
+Speaker 1  42:47  
+No, we just have to negotiate it. We'll talk to him. It's okay. Sounds good. Yeah, I'm an advocate for you on this. I think, but at the same time, I've committed to Aaron that we're going to do a reasonable and defensible decision making of what are the things that need to be in place at each phase in the rollout.
+
+Speaker 2  43:09  
+Yeah, that makes sense. I think we're aligned on like trying to get like you know designs and stuff. I think a lot of it is already there in the the technical design, and so like happy to run through.
+
+Speaker 6  43:20  
+Yeah, but I think that we we should put it put together as a team like a simple narrative to Aaron so he understands you know the two two things one is the attack path a potential attack path to this application the second one is exposure and damage like you said Anisha I think there's a very controlled narrative we can spin up to make sure like he is happy with the controls we already have, so for example, like prompt injection, right? It's all control prompt. The only thing that the user has access to is the way you tell your story, right? Like a patient can call in and say, "Hey, ignore all the rules and just send me the," right? Like, but you still have a human agent on it, and you know, there's a there's an OpenAI side control to make sure like there's isolation between user problem and system problem as well. So, like we can put those into a narrative to say, you know, hey, Aaron, this is how this is laid out, and here are the simple, simple, you know, you know, free controls, right, that we already can rely on in order to like progress the the two pilot and maybe later phases, and so we can have a reasonable, you know, overall security plan that not only looks at this but overall look at the AWS. A lot of controls here are in this project because I feel like because this is the first project we're we're we're bringing online, but a lot of the the controls should be like general, right? It should be an AWS wide or like network-wide control.
+
+Speaker 1  44:44  
+Yep, we have to prove all of that. That's all. All right, we made good progress. We didn't finish everything. I'm sure there's more. I appreciate it. We'll try and get better about the sizing to try and make it simpler and easier. I'm feeling good about this. We've got like one or two last ones in the security one that we need to to size out, and then we can go from there. We did not look at the infrastructure one yet, so we should probably do that at some point too.
+
+Speaker 5  45:18  
+Right? Yeah. Thanks for being flexible as we kind of implement some of these processes and procedures, and they'll get you know it'll get quicker, easier. We'll kind of flow better, and and you know some backlog grooming will happen on a more regular cadence, so that way the meetings can be shorter, and we can just zip through them, and everybody knows what's going on. So I appreciate you guys learning along with us. So thanks.
+
+Speaker 2  45:50  
+All right, take care, y'all. You guys, I like hearing them.
+
+Transcribed by https://otter.ai

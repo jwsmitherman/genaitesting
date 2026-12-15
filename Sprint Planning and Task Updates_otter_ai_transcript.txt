@@ -1,0 +1,340 @@
+Speaker 1  0:00  
+Review the PR. Do you think that approach works?
+
+Speaker 2  0:04  
+Yeah, actually that would. Yeah, I think that works.
+
+Speaker 1  0:07  
+Yeah, I'll send you the screenshots right now, and actually I'll attach it on both the tickets. Can you include me in the PR as well,
+
+Speaker 2  0:14  
+Katie? Thank you.
+
+Speaker 3  0:16  
+All right, Viv. While you're talking, can you include me in the PR as well, yep. Yeah. So you mean Sean? Like include you in the PR as well? Yes, I think I may already. Yes, I
+
+Speaker 1  0:30  
+will. I will. Okay. Awesome. For me, Mark, I I hate the fact that you know, you always show my incomplete tickets. You never show like my complete tickets. It always makes me feel like I'm doing less work. You know, that's so unfair of you. It's fine. Well, you know,
+
+Speaker 4  0:50  
+actually, Jira doesn't show show done tickets in this view. It actually takes them out. So I'd have to go somewhere else to to give you a done view.
+
+Speaker 1  1:00  
+That's okay. I want the team to know that I did do work, and a lot of tickets have been marked complete. I hope I see you,
+
+Speaker 5  1:07  
+babe. I have the Excel tracker and all.
+
+Speaker 1  1:10  
+But yeah, so three tickets still left. So actually, we can mark 198 complete as well. We just had a very productive call today on design. We have some yeah some great feedback and we'll probably just implement that. Data labeling went away. Yeah, data labeling forms for QA. This is something that I have time with QA set up this week, so I'm just going to be doing that. Do you mind changing the date for that to be just the end of this week, and online evals is also going to be entirety of this week. So we'll just move that to next sprint if that's okay. I can I can actually just do that. I can just do that right now. All right. Thanks.
+
+Speaker 4  1:57  
+Okay, and well, now that sorry, get that get dirt, Josh.
+
+Speaker 3  2:09  
+Um, yeah. So we had like a good session during the workshop. Um, we've got the basically the Terraform working. Uh, so this is really kind of specifically for. Well, I'll address both. So for 202, we were able to ping through the AWS metadata process the telephony part of it, but we weren't able to establish a full call. So we're hoping like this week, we'll be able to get that completely onboarded. I'll I'll I'll add all the notes to this ticket because really this ticket's going to be around AWS configuration for metadata. We'll need a separate one for Fargate. So I'm gonna re I'll repurpose this ticket right now. But these were all things that we kind of did in the workshop, and you know stuff that we have outstanding. Yeah. For 336, so the issue there is I did get access to download, or they downloaded a whole bunch of videos for audio files for me from the from the the variant. However, I think after review with compliance, then each of these calls need to be tagged with what was it, Alan? There was there was another. So they ended up having to remove them, and then they're going to have to add them back once they once once we clear compliance.
+
+Speaker 6  3:39  
+Yeah, they're pulling them on our behalf. So, I think the way this story is going to work is different. I guess originally when we put it in, we thought, oh, Josh is going to get download access and download him himself. And now, in the meantime, the compliance and sec ops teams are doing it on our behalf.
+
+Speaker 3  4:00  
+Yeah.
+
+Speaker 6  4:00  
+So I think, yeah, this one I don't think Josh is going to end up doing it. I think the SecOps and compliance compliance will take care of it for
+
+Speaker 3  4:11  
+us. Yeah. So we can
+
+Speaker 2  4:13  
+just the the the difficult part about this I feel like is the real the user story here is we have a way to evaluate, or like Josh has a way to run evaluations on the data.
+
+Speaker 6  4:25  
+Yeah. So it, it's it's. We just need to change the title to it, I guess. Yeah. Change the title to it. Maybe the acceptance criteria in it is fine, and you can mark it blocked until we get that. Was it 50 calls they were going to pull down. Yeah, but
+
+Speaker 3  4:42  
+member compliance said for each call there needs to be an attached document of I forget what it was called, but anyway, we had 50 for a very short period of time, and then they had to delete them.
+
+Speaker 7  4:58  
+I'll just chime in. I think I'm getting pulled into this too as an update. Originally, I had set up the SysRX shared workspace as PHI compliant. I think now a lot more people are involved in it, so I I deleted all the PHI on there. Let the team I think or like Kathleen and maybe some people in QA and Verint to pull down the transcripts. I'm making a new site that's just going to host transcripts, nothing else. Ready for sign off from Aaron. He's aware. I talked to him this morning, and then they'll upload. But I I assume these are the related requests. I can't imagine they're reaching out to me trying to upload files because of something else. So once that up is up and going, I'll share it with you, Josh. But that's I have to imagine is related to this. Yeah.
+
+Speaker 1  5:50  
+Yeah. Yeah.
+
+Speaker 7  5:51  
+So
+
+Speaker 2  5:52  
+appreciate that. I think maybe the call out maybe that we retitle the story and the acceptance criteria, and then like I think the specific thing that's blocked is just like an environment, like a VM that you can run evaluations on.
+
+Speaker 3  6:06  
+Yeah, so I'll go in and I'll retitle this and repurpose it. We're not gonna. I don't think we're gonna have access to download. So we'll we'll repurpose this
+
+Speaker 4  6:19  
+one. Okay. All right, that's everybody. So we have in Sprint six currently we have 14 items, and we have 15 items in Sprint seven already, which gives us you know 29, and I'm not. I don't know for certain, but I think that's probably more than the team has been going through. Is that accurate? I've only got two weeks' experience. You guys tell me if I move all these things into Sprint Seven, is it more work than we can do? I kind of feel like it might be.
+
+Speaker 8  7:09  
+I have a question about this. I imagine that some of my prototyping V zero on the program implementation side, will be will be longer than one week. Will part of it will be done for Steerco next Friday or this Friday, but part of it will continue on. Is that something that you would like to see broken up into smaller tickets and then just put into different sprints.
+
+Speaker 4  7:43  
+So in the future, yeah, I mean, in the future, I'd like to have a story. You know, be what we can achieve in a sprint. It's not always going to be that way, but that's what I'd like. Now we have one week sprints, and we've only got two left. And I, I'd rather you go do other stuff than actually sit here and split out tickets, right now. As long as we understand what the work is, I'll just let it be for the. You know, we only have two more sprints. I can deal with it. It's fine. Okay, and I appreciate the offer. But in the future, when we have two-week sprints, on you're we're going to be pointing these, and if it's an eight-point and it's larger than a sprint, we should break it up into smaller stories.
+
+Speaker 8  8:32  
+Yeah, sounds good. Makes sense. Thanks, Bert.
+
+Speaker 4  8:35  
+Sure, no problem. All right. So I guess my question still Holds. What do do we and what do we want to move? Obviously, the stuff we were doing right now, we're still going to do. So that's going to get moved in. But down here in Sprint Seven, is there stuff here that we want to move out? Actually, this one's for december 23. Do you think if we?
+
+Speaker 5  9:11  
+I mean, I I would say that like if we go up to Sprint six, like a lot of it is Cole. A lot of like six of them are what Cole just said, and then a decent amount is um is probably vib um like so the items per person I don't feel are like that crazy once we've kind of like accounted for what Cole just
+
+Speaker 4  9:31  
+said okay
+
+Speaker 5  9:32  
+and then if we go down to Sprint seven I mean this is just my view I'm just throwing it out there but like I think those five like a lot of them are mine I'm like quite confident that they're less engineering tasks anyway, so maybe it makes sense to just go by person and see like who feels the most overwhelmed.
+
+Speaker 4  9:52  
+Okay. All right. Yeah, that's fine. We can certainly do that. You've already said so. It's kind of like, Well,
+
+Speaker 2  10:02  
+um, 230.
+
+Speaker 4  10:04  
+So far, interesting.
+
+Speaker 2  10:06  
+I think I think um the so kind of to take a step back, we have this goal for like the Poiko Assist RX to the Steerco meeting on Friday that you know we're gonna have to spend some time on just to make sure that you know we're we're doing the best with the engagement and that's gonna take up a lot of time. I think that on the AWS and productionization side, Josh and I were talking, and the the first goal, and like Alan and I were talking, the first goal is a live call test and just verifying that things show up in Dynamo. So I think some stories we actually probably want to put in this sprint for that because that's pretty urgent. I think that some of the two of the stories, a few of the stories that are assigned in terms of like the features, Omar, if you're down, I could spin you up into the codebase and kind of like those might be good onboarding stories as well. For sure. So yeah, maybe like you could keep those. I don't know. We could keep those on me or out of the sprint, and then like, if once Stomar feels good about them, he could take them. So I think that like I guess I'm saying that I think there's some like rebalancing we could do, but then at the same time I think like we do need to work backwards from the sprinkle, which I think is like a live call test on AWS, and then I think that there is a lot of testing work in general for Call Companion that we need to kick off.
+
+Speaker 3  11:33  
+Hey Anisha, what is so? I'm I'm still a little confused on the the other VMs. How many VMs do we have spun up now? Are we? I'm still confused on that.
+
+Speaker 2  11:45  
+We have four dev VMs. I just requested one per me, Vid, Harry, and Cole, and then I don't know if more got tacked on, but we just needed to break out our code from the. But still, we're
+
+Speaker 3  11:59  
+the main one. We're still. I'm assuming. Correct me if I'm wrong on this, but the AWS VM that we had been working off through that workshop should be the final, good to go one. Yeah,
+
+Speaker 2  12:13  
+that that should be the POC one. Yeah.
+
+Speaker 3  12:15  
+Right. Okay. So nothing's changed on that, right?
+
+Speaker 2  12:18  
+No. Okay. We just need to break out dev code from it, like yeah.
+
+Speaker 7  12:22  
+Okay.
+
+Speaker 4  12:24  
+All right. Well, yeah. And moving forward, we can just go ahead. Go ahead.
+
+Speaker 1  12:30  
+No, I was just gonna say yeah. And then moving forward, you can just use GitHub for like the latest image and release, right?
+
+Speaker 3  12:38  
+Well, Git should have the latest and everything. Anyway, right?
+
+Speaker 1  12:43  
+Yeah, yeah. I mean, like, ideally, we would never need to like talk about deviants at all.
+
+Speaker 3  12:50  
+Okay.
+
+Speaker 4  12:53  
+All right. I'm sorry, Anish. Yeah, I'm fine. You know, having a spring goal is what we should do. Absolutely, we should have a sprint goal, and I know this is our last week before holidays and people start, you know, becoming less available or maybe even just mentally less available because they're thinking about everything they have to do. So I get it when I say stuff like, and just so you guys know, when I say stuff like, "Hey, there's 14 items here, there's 15 items here, and there's 13, 30, 29 items total," and I don't know if we can do it. It's not a judgment thing. It's a I'm trying to get an accurate reflection of the work that we do. So if I'm telling you, "Hey, we need to yank some of this stuff out of here. It's not. I'm mad that people didn't do it or can't do it or whatever it is. It's. I'm just trying to get us into an accurate place. So then, as we understand more and more as a team what we can complete, then I can plan in the future. I can also know: Are we going to hit our deadlines? Are we going to make what we need to make, or hey, we've got some tough decisions to make. So don't take it personally when I'm saying hey. I don't think we got. I think we got too much stuff for us to do.
+
+Speaker 2  14:15  
+No, no. Sorry, I I totally agree. I think my I hear you that like this is just a lot. I think my point was more around just kind of like I think we need to rebalance as well. So yeah, I was yeah I I totally agree though. Like this is kind of a crazy amount of tickets, and I think a lot of them are in progress and like 80% there, but not closed out yet.
+
+Speaker 4  14:39  
+Right, right. Okay, Alan, you got any feedback that you want to throw in while I've been talking, as far as what we're trying to accomplish this week from a technical standpoint, where you feel we should be, so we make sure we focus on the right things.
+
+Speaker 6  14:58  
+No, I agree with the spring goal of let's run a call end to end on the AWS infrastructure. So I like that as a goal, and I agree with you completely, Mark. That let's set a realistic, achievable target for the week, and if we need to divide or you know, if we need to take some of these stories and split them in some way, we can, or start with a smaller number, that's fine too.
+
+Speaker 4  15:31  
+Okay. Do we have the support? Do we have the stories in place to support the goal that we've all agreed on, or do we have to add some news stories in there to do that.
+
+Speaker 6  15:44  
+I think we probably need to look in that infrastructure epic. I know Josh and Anish and I gathered earlier today to look at that. I feel like there's probably the there may be one or two that are down in the backlog section that we'll need to pull forward, but I mean we can just start by carrying forward the ones that we're working on right now. The
+
+Speaker 4  16:10  
+yeah, all right. Well, let me. I have to. I have to start this, so let me start this because it won't let me complete it. I don't think until.
+
+Speaker 6  16:21  
+Can you set the date in the past? Yeah, that's that's something. I can't complete
+
+Speaker 4  16:27  
+it. It won't let me complete it unless you started. Is what other words? So I can manually go through and drag these into this.
+
+Speaker 6  16:35  
+Well, let's let's try and do it. I could have sworn that we started it last week, but I guess you're right.
+
+Speaker 4  16:44  
+Well, it should say complete sprint here, right? When you're doing it, like this one hasn't started yet. Well, it technically did, but
+
+Speaker 6  16:55  
+I'll go update it.
+
+Speaker 4  17:02  
+All right. I can just highlight them all and drag them in there if you want to.
+
+Speaker 6  17:07  
+That's cool. I'm going to update it right now.
+
+Speaker 4  17:10  
+Okay. All right. Then we'll have one single place, and then we can figure out if we got covered what we need to do. All right. So while Alan's doing that, and I'm thinking. So it looks like Cole's pretty set. Harry's pretty set. Bib looks like he's got he's pretty set. Sean, you got a couple. Josh, you're blocked on some of these, right? Yeah, you're blocked on that one.
+
+Speaker 3  17:51  
+What is that? What is that one? Run evals on real data. Oh, yeah. I think I can go in there and repurpose these again. You know, we want to get we want to get these tested for a live call. So I don't know how dependent we are on audio files at this point. So I'm thinking some of these can be repurposed.
+
+Speaker 4  18:21  
+Okay. All right. So I just did it for you, Mark. So
+
+Speaker 6  18:30  
+Sprint six should be closed out, and Sprint seven should have everything that flowed over. It probably looks like a crazy long list.
+
+Speaker 4  18:39  
+Yeah, 29 items. We're pretty good there. Oh, did you start
+
+Speaker 6  18:45  
+it? No, I was going to wait until you drug in and out whatever you wanted.
+
+Speaker 4  18:49  
+Perfect. Okay. Perfect. All right. So yeah, we have list. Alan, you said there were some items in the backlog here that we need to pull up.
+
+Speaker 6  19:00  
+Um. I guess I'll rely a little bit on Josh and Anish. I remember we left that meeting saying, "Hey, we needed to clean up some of these stories underneath the infrastructure
+
+Speaker 3  19:14  
+epic." Is a bunch down here. Bunch down. I'll go through these, Mark, and I'll ping you the ones that need to move. Okay, thanks. All right, all
+
+Speaker 4  19:25  
+right. Okay, does anybody feel like they don't? They need stuff to do. That's a loaded question, but you know,
+
+Speaker 7  19:37  
+I'll I'll chime in and stop hiding for a second. So I have a bunch of tasks in here that are in the backlog with no dates for legal. I do. I think I flag them to most people either in chats or on a call or in the Excel.
+
+Speaker 4  19:49  
+Yeah.
+
+Speaker 7  19:50  
+I just don't have any good faith I could put a deadline in at this point, but I think I'm getting close. But things to think about. Some of them obviously pertain to the product and design. We're updating the disclaimer language for when calls come in, but the solutioning around the tool is: how do we turn off the tool when it needs to be off? Is that an on-off button? Is there a way to do it automatically? So we can break up this into two sections, be high level, and we can go into detail either during this call or another subsequent call. So inbound calls, units of IDR, we have a sub prompt that says if you're calling from Illinois or California, press five, and when they make that selection, is there a way to have it reflect in the call companion, or is there a way for us to be aware of it? That way, if we ever have to call them back, at least we've made note that they are in one of those states, and then if we know they're from one of those states, we can turn off the tool automatically. That's the inbound section. On the outbound section, we've agreed with you guys. How do we think through the tool? Either looking at an enrollment form or some idea before the agent makes the call to have a similar flow of, hey, agent says we're calling Alex Holman. I look at their enrollment form there in Illinois. Tool is automatically off. These are just brainstormed ideas at this point, except for the IVR and the prompt for five. If you're in Illinois, want us to keep thinking about it because it's going to be a part of the the build.
+
+Speaker 2  21:36  
+Thanks for thinking about it, Alex. Maybe it's helpful. Like once you feel like you're in a good state, with like, what are the decision we need for the solution? Like, do we need to do this some some kind of technical solution, or just maybe if you just like post about it or something, then that way because yeah,
+
+Speaker 7  21:52  
+it should be in a few spots. I know it's a little disparate. If you search for legal mark in in the Jira. You should see my phase one legal for call companions.
+
+Speaker 4  22:09  
+Nope, I can type. I've got dyslexic typing. Typing, by the way, just so you guys know.
+
+Speaker 7  22:15  
+Yeah, so I think it would be in this. I can't tell if that's phase one or phase two, but it looks like phase one is the teal color.
+
+Speaker 4  22:23  
+Phase one,
+
+Speaker 7  22:24  
+exactly.
+
+Speaker 8  22:25  
+So if you
+
+Speaker 7  22:26  
+click that, I think it'll show. Or let's see if my ball knowledge is there. Can we look at the the story or the epic I made? I put like everything, and then I think
+
+Speaker 5  22:35  
+we can also find it through the list view. Like if we go if we go to list instead of backlog, and then I think we can just do a quick filter.
+
+Speaker 7  22:45  
+Yeah,
+
+Speaker 4  22:48  
+you guys like that?
+
+Speaker 7  22:50  
+Even probably down there.
+
+Speaker 5  22:55  
+Yes, it's that AIE 222. That's it with the Epic light bulb.
+
+Speaker 4  23:01  
+Okay,
+
+Speaker 7  23:02  
+so I tried my best, or if you click it, or unless you're on something, I can open it up and share my screen. Fine, easier. Yep. So this should capture at least everything in in my mind on how we're thinking. So like the full description, you'll kind of see like all my. yeah, yeah. Are your work items underneath Alex? Aren't they in like a table? Because I've seen it. Yeah, yeah. This is kind of the the overview, Anish. Yeah. If you go through, you'll see each of like the subsequent ones, and and I got as granular as possible. With okay, for IVR, it's goes to telephony. They do a recording. They get sign off from Galderma, etc. Where I was chatting with Harry last week is, I have ideas for how the product you know should work. Right, it's easy to say, oh well, if they call and on the menu they press five, then it should be easy to just say, Alex press five. Like note that in Call Companion or wherever, so that way it shows it. Like that's one idea that I would say is is here, or it's hey on the outbound calls, Call Companion can search the enrollment form and and do it. Like these all make sense to me, but like do you need even more granularity of like I assume that's enough to say this is solvable or not solvable. I don't know if it's literally as easy as a non-folder. Does that make sense? And that was to you, Anish.
+
+Speaker 2  24:36  
+Um, sorry. Yeah, that that makes sense. I I kind of I think that if you're like at a point like the AI can make mistakes, then maybe it makes sense to start pulling those into sprints. Yeah, so that's
+
+Speaker 7  24:48  
+actually not that's not a that's not a gate. Okay. Or but I guess it's this idea of like, how do we solution for outbound calls? Let's like use that example. In my mind, an easy solution is the tool looks at who we're calling, and then how do we turn how do we turn it off? Stuff like that.
+
+Speaker 2  25:07  
+My guess is we're not going to resolve this like this call. My guess is we just need to like finalize like what the requirements are. It seems like you already have like a pretty good idea, and we kind of probably just need to like have a decision maker about like hey, this is what's needed by pilot. Yeah,
+
+Speaker 5  25:23  
+I think, and I've gone over it and an issue in the AWS, so like we couldn't have you on that just because you were tied up. But like I'm pretty clear that like I think he's got like a list of every requirement that's like preset. I guess there's two flavors of requirements though. There's like things that just require sign off and the drafting of language, but then there's this other bucket which I think Alex is trying to get off, where it's like the sooner we can get on the actual product implication, because just getting sign off on that legal requirement, it may impact like product yeah. So the sooner we go, yeah.
+
+Speaker 2  25:54  
+Do you want to put time on my calendar, or like we could sync tomorrow if you want, and just like I can try to like help estimate like what what's like possible not or what. Yeah, I wasn't trying to like
+
+Speaker 7  26:08  
+solve it right now. I was just more like I feel like with a lot of these non-technical parts of the Jira, it's like I can get as close to an idea, but then I don't know how feasible it is. Everything sounds easy when it's like, oh, just turn it off. Like this is extremely
+
+Speaker 2  26:22  
+helpful. Thanks for like specking this out and taking a lot of time to do this. And then I can help like try to close the gap on what's like doable easily versus what will take a lot of
+
+Speaker 7  26:32  
+time. The only thing that's is pending. I'm building this internal like exact summary to get sign off on from people like Aaron and Garrett and Nick and Telefoni, and that's going to really outline the build plan. But truthfully, what's going to be in like the build plan is going to be these tickets. It's going to be can we turn off the tool easily prior to making a call? How does the tool know where someone is calling from? Stuff like that.
+
+Speaker 2  27:01  
+Got
+
+Speaker 4  27:02  
+it. Cool. right. Well, guys, we only have a few more minutes left here, so a couple of things. One is, it sounds like sounds like we need a couple more meetings just for I don't know direction. Or we had a lot of side quests during this that we don't normally have that is just associated with straight up planning when we're doing this and stuff. So maybe I'll try to figure out how to get us some more sessions. I don't even really know what to call it, but like this is all great information, and it needs to be conversed and And discussed, and so we just need to have an opportunity to do it, I guess. So anyway, I'll I'll give that a little thought. That's for me to deal with. And rather than just why don't we do this For now, rather than go through every one of these, why don't you each just look at the work you got to do? If it's not already in progress, and you gotta, you know, I'm just gonna pick on you, Harry. It's not here, but Harry goes, I can do three of these, but I can't do all five. Just send me a note and just say, "Hey, realistically, I'm going to get to these and these other two. We need to move out. That way, I'm not calling anybody out on the spot or you know or anything. And it's it's once again not anything to do with how good a job you're doing. I'm just trying to get this to be a little closer to realistic. So, each one of you look at your work. If it's to do and you don't think you're going to make it, just shoot it to me, and then I'll move it into the the backlog. And I appreciate that. So,
+
+Speaker 8  28:54  
+all good. All right.
+
+Speaker 2  28:55  
+Thanks, Mark, for doing good.
+
+Speaker 4  28:58  
+I appreciate that. The other thing is, you know, as we go through this, we'll get smoother. And by we, I probably mean me, because I'm just trying to figure out how you do things and what we need to accomplish and what our goals are. And as I get more familiar with that, these meetings will be less all over the place, a little more structured. So, forgive me while I'm learning, and I'll get that straightened out soon. And if you have any questions, just let me know. So, anything else? We got just a few minutes left. Anybody have any comments or anything they like to cover, Alan?
+
+Speaker 6  29:40  
+The only thing I was gonna say is, I guess everybody's got something. Omar needs something, but I think Anish, you're gonna help him tomorrow to find a a story. Yeah,
+
+Speaker 4  29:52  
+yeah.
+
+Speaker 2  29:52  
+I might Omar, if it's cool with you, I might like try to kick you off with some of these like product feature tasks, and then that way you can kind of get a sense of the architecture, but they're pretty like they're really high value. I think all of them are like pilot blockers. So
+
+Speaker 5  30:07  
+sure, yep.
+
+Speaker 7  30:10  
+And if we're pitching ideas, I would think maybe a helpful one is maybe make like an epic or story defer to the group of just like all the access tickets, so it's a little easier to see them. I don't know if there's like a way to filter a review for it, but I know now there's like 10 outstanding for a variety of people, and it'd also be helpful in hindsight to say, "Oh, look! Next time someone joins the team, here's here's what they need." Because I know we all have like those random links to the general intake form tickets. That's a blossom onto that. I think it's a great
+
+Speaker 2  30:43  
+idea. It's really it would be really nice. The one of the things is that it seems like they're in a lot of boards. I guess that's awesome to do. Maybe we could have a label on them or something, and then filter by that label.
+
+Speaker 4  30:58  
+Yeah.
+
+Speaker 2  30:59  
+Maybe that.
+
+Speaker 4  31:01  
+Yeah. Yeah. We could probably do that. They're right. One of my other things that I'm doing is trying to get these boards a little more standardized and consistent across the company, so that we can pull up easy reports and figure out because we got 45 different Scrum teams that are all functioning in little different ways, the amount of date fields just alone are are interesting. So we'll we'll get better as we go along. But that's good idea, Neat for sure. All right, everyone. With that, I'll give you just two minutes left of your time. Maybe you can get a drink or something before your next meeting, and just reach out to me if you need anything. Lunch? There you go. Go get lunch. It's like
+
+Speaker 2  31:53  
+sitting downstairs in our building and picked it up.
+
+Transcribed by https://otter.ai

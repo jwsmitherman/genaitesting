@@ -1,0 +1,169 @@
+Speaker 1  0:00  
+Today's light, but tomorrow I've got some stuff, so I wanted to come down early. So no, I just got my
+
+Speaker 2  0:06  
+itinerary all ready to go here, and looks like I will land at 7:20pm. there tomorrow night. So,
+
+Speaker 1  0:14  
+right, man. Just Uber up to the hotel, and then I got you the rest of the week. Okay.
+
+Speaker 3  0:20  
+All right.
+
+Speaker 1  0:23  
+Hey guys, how's it going?
+
+Speaker 4  0:27  
+Good morning. Hello. Good afternoon.
+
+Speaker 1  0:30  
+Yeah. Yeah. Afternoon now. Snuck up fast. Rory, did you have a good time off, man?
+
+Speaker 4  0:37  
+It it was relaxing. Good. The only problem with it is coming back to a mountain of emails.
+
+Speaker 1  0:46  
+Sorry about that. It
+
+Speaker 4  0:48  
+wasn't just from you, Ellen. From everybody, man.
+
+Speaker 1  0:53  
+Yes. All good. All good. All right, Tim may be along in a minute here. I think he's going to join too. I really wanted to just get you guys together. I know a bunch of you guys are traveling in for the week. I want to say thank you for that, and for those that can't meet with us here, that's okay. We'll keep you on call For it, AWS is going to be helping us through the workshop. So I wanted I attach it to the workshop invite, but I wanted to provide. Let's just I want to look at you know what we got planned for next week. So let's see. So they're going to walk us through how they normally handle these acceleration workshops. It's a defined service with them. The good thing is we're we're not paying for that. It's just part of their service that they are bringing us along into the AWS architecture and standing up services with them, so we spent a bunch of time with them. Anish and I did, and Josh as well, kind of walking them through what we have with the existing architecture of this single VM solution today, and then walking through what do we want to move to in the future with the new AWS architecture that had been laid out for the call companion? Tim helped me with this. The goals at the bottom are really the things that I want you guys to be aware of when we go into the room. The first one is just confirming that we've got everything set up with control tower, the networking, everything that we need in order to continue to build the app and enhance it. The second piece that we want to try and get working are the call ingestion? So, if you guys, we today our existing current architecture for that for that call companion app is just running on a single VM inside of a Docker Compose container, and there's a bunch of different pieces that are running inside here, and what we want to do is take those components and pull them out to AWS native services, and we want to do it in an incremental fashion. The place that we really want to concentrate is up here on the top left of this diagram of the current architecture is around the telephony ingestion, so that's the place that we want to start with this first workshop. And I don't know, AWS has been nice to us that they've said, "Hey, you know, there may be opportunities that we could come back and do another one if we get a good result out of it." So we'll see how this goes, and we'll learn from it. This is the new architecture that we had designed and is part of the tech design. But this area on the left-hand side with the voice ingestion is the area that we want to concentrate on later this week. So that's calls coming in from Cisco, routing them through Chime and Kinesis, And into into the main call companion app. So we're not going to try and build out the entire architecture. I think the AWS team spent a bunch of time with us, and they said, "Hey, that's probably more than we can bite off and do in two days." So the idea is to focus on the left-hand side. If things go great and we build it out fast, then we can kind of proceed and build out more. But they wanted to set a realistic goal for us, so that's the goal. Tim helped me with these. These are design principles for some of the things that we want in the AWS setup that we build out, that we want multi-account, we want prod, UAT, and dev logically separated, separate networks, and everything. Least privilege access, encrypt everything that we can, network segmentation between the different environments, resilience and elasticity. That's part of why we're looking at Chime and Kinesis for the audio feed, and we'll build out observability and auditability for everything too. So, those are things that we hope to keep in mind as we build out this AWS architecture. The hope is that AWS team that we have in the room with us is going to help us with that.
+
+Speaker 1  5:55  
+That they'll keep these in mind and they'll guide us along the way so that we get a good result coming out of it. They are sending six people, which really surprised me when they hit the list of people last week. At the end of the week, Olive is our account manager, but the rest are pretty some technical solution architects and stuff that'll be in there with us. So we're going to get some good support, and I'm very hopeful that you know they're going to help us to get some good results with this. So, yeah. So, yeah. So, primary objectives: voice ingestion. Try and run a test call through. I think that should be feasible, and then use IAC so that we could reproduce what we build out into UAT and prod as well. So, stop there for a minute. What questions do you guys have?
+
+Speaker 2  7:03  
+Should we kind of? I mean, I guess we'll we'll get their guidance on this. But for if we go back to the architecture, kind of what we're looking for, are there things because it's such a large group? Should we sort of divide and conquer? Like certain groups of people have certain areas, and then we we sort of help out build out certain areas.
+
+Speaker 1  7:23  
+Yep, they did suggest that they well, flip down here. They had the idea of like a facilitation workstream, an app workstream, and an infrastructure workstream. They said based on what we're working on, that we maybe need to flex back and forth, and like they had put Max on both of them. So I know Max, you can't be in two places at once. So come
+
+Speaker 5  7:51  
+on, Max. Work on that still.
+
+Speaker 1  7:56  
+Yeah, we've got the one big room here in the Maitland office that we can divide the tables up. I told them I don't think we're going to need separate rooms for each little work group when we carve off and work separately. But yeah, we'll we'll figure that out as we go. And I think they will guide us some too on how do we split the work up.
+
+Speaker 2  8:20  
+Okay.
+
+Speaker 1  8:25  
+This is, yeah, I think looking at the components that we were going to work on, you know, they had a lead from AWS. Is Tanya and Pradeep are solution architects, and they'll lead us through it. And they had some goals here. You guys have this in the invite for Wednesday, Thursday, Friday. So take a look. If you feel like something needs to be adjusted, we can. So, but if we get lucky and everything goes right and the world aligns, then we'll get a bunch of this stuff built out by the end of the week, and this is the schedule. I wanted to let you guys know breakfast and lunch will be provided each day.
+
+Speaker 6  9:16  
+We will go full day Wednesday and Thursday. By Friday, we'll get you out by noon. For those of you guys that are heading to the airport and flying, so we'll get you out in plenty of time to get back to the airport. Ellen, I have a quick question on this one. I'm not sure if you already kind of baked this into the backlog and infrastructure review, but is there time that we have? Because this is like probably the best team to kind of review all the specific monitoring plans, where we would put dashboards, where we do ownership on call, and specific metric categories.
+
+Speaker 1  9:55  
+Um, we could probably put that in the Friday stuff, Anish, if that's okay, because we're gonna build backlog items and we'll go through the backlog of everything that we need to do. Leaving workshop.
+
+Speaker 4  10:11  
+Yeah, if we're gonna discuss monitoring of any type, we should probably have Bryant Tate discussion with Suno.
+
+Speaker 6  10:21  
+That might be a a good one to chat about now.
+
+Speaker 1  10:24  
+Yeah.
+
+Speaker 7  10:26  
+Shouldn't the monitoring happen via AWS, or are we going to ingest this into our Sumo instance?
+
+Speaker 5  10:35  
+I think it would happen in AWS, and then Sumo would ingest it subsequently, and.
+
+Speaker 7  10:44  
+We're centralizing alerts on Sumo.
+
+Speaker 5  10:47  
+Sumo and Justin, then Sumo interacts with JSM, like with or OpsGenie, and that's what usually does the alerting.
+
+Speaker 7  10:55  
+Okay, it's good to know. Thank you.
+
+Speaker 6  10:59  
+Yeah, my proposal would be we we can even get this like defined very specifically during that session along with others. The other question on the same lines is Aaron, since we have your time, should we do a dedicated session on? I know that we're not going to get to Secrets Manager, probably. It seems like, but do you would it make sense to at least like have the any final like definition kind of things there? Just well, have you?
+
+Speaker 7  11:27  
+Yeah, I think so.
+
+Speaker 5  11:32  
+Cool. I had a question about provisioning. Usually, you know, we'll do Terraform in Azure. As we're talking about actually building things in this meeting, what is our who is going to be like point creating that or setting up the resources? Or like when you say we're built, like you know, doing it in the meeting. Like ideally, we're going to be building out in the meeting. Okay, cool. I mean, then maybe they'll they'll lead it.
+
+Speaker 1  12:00  
+Yeah, they'll probably they'll help us through it. We'll work through it. And you're you're right, Max. That based on the environment that we're building out, we're going to have to decide who has access or not. I know a few people have access to the existing what do we call that thing sandbox environment, something like that. But as we build out the real ones to have UAT prod, especially UAT and prod, will be constrained.
+
+Speaker 2  12:30  
+Hey, Alan, do we have enough like call? I guess audios or people prepared to test once it's kind of hooked in to be able to test actual calls that go through, like data,
+
+Speaker 1  12:52  
+we will need to be able to do that. You're correct. I think Anishka and
+
+Speaker 2  12:59  
+yeah probably
+
+Speaker 1  13:00  
+have to guide us on that one.
+
+Speaker 7  13:02  
+Yeah, I think they already have accounts, and we can get Aaron and a couple other people on the telephony team to help out. And I think there were a couple Galderma agents that we pulled out for real world testing. So just depends on how many concurrent calls or load testing, or if you're just trying to just do just baseline testing. But they're they're going to be available.
+
+Speaker 2  13:22  
+They're going to be available through the workshop, though. They're they're aware.
+
+Speaker 7  13:26  
+Well, my team, I will make them. Yes, this is a priority. So I can't speak for the Galvaderma reps, but I can speak for for for my team, and we will be there to support this effort. Sweet, it's our priority. Yeah, Anish, we can't. You're on a niche. You're on mute.
+
+Speaker 6  13:43  
+All right. I think what we can do is because I know Nick, like you've been handling a lot of requests, like kind of back and forth. Is we can kind of just work through like okay, for a given rep, what is actually needed on the provisioning side. So it's like hopefully some kind of reusable template. I know that when it we did the audio tests, it ended up being luckily pretty straightforward, thanks to JJ's and your help and like Aaron's help. But I know that was like a training queue setup, so I think we would probably need to work through what does it look like in dev versus like in prod because I imagine those are different.
+
+Speaker 7  14:18  
+Agree, and you'll have JJ there, which is the best resource you can have. So, JJ will be there. I'll be I'll be on support, and Aaron is available. And then we've got a we've got a couple more engineers that if we need to get them on the phones, we can definitely do that to help you guys out. Sweet, amazing, good,
+
+Speaker 1  14:40  
+Right. Any other questions? All right. I want to say thank you, guys. I know it's hard to carve out whole days to spend this week on this, but I'm excited to see how far we can take it. The AWS guys have told us that these types of events are usually very, very good. That you're able to accomplish weeks or maybe a month even of work when you're just there focused. So I'm hopeful we can make it happen, and I appreciate the whole cross-functional team pitching in for it. I think it's really going to help us, and it'll help us to know what's realistic to finish it out to. It'll get us kicked off, and we'll see how far we take it, and we'll get a plan for what does it look like in January. Gene is helping me with breakfast and lunch. Is anybody got anybody that's going to be here? Has anybody got like special dietary concerns? Just you can text me on Teams, but I'll make sure that you get good food. Let me know on that. Breakfast every day will be 830 to nine. Come when you want to, but we want to start in the room at nine, and we'll be on the fourth floor here in Maitland. Does everybody know? Oh yeah, I got you covered already, Anishina. Does everybody know where they're going for the meeting? All right, good stuff, you guys. Yep, all good. Any other questions?
+
+Speaker 6  16:41  
+Um. Fun fact, actually, like last week, Deployco and AWS announced a joint FDE partnership motion. So it's kind of I'm just calling out. It's kind of interesting the timing. So I don't think it works for like with AssistRX because the contract is already done. But we've now basically formalized this work, so we'll be working pretty closely with AWS architects in general.
+
+Speaker 1  17:07  
+Nice, I didn't even know that was happening. Cool,
+
+Speaker 6  17:10  
+yeah, just got announced.
+
+Speaker 1  17:14  
+Tim, did I miss anything from all the conversations we've had?
+
+Speaker 3  17:18  
+No, you did a yeoman's job of walking through all of that stuff. We're, I mean, we're excited. This is, this is. I know this is kind of new to everybody. This is RX pulling all of these people together and getting deployco and AWS. I've done similar things in the past, and they're they've always been like really cool collaborative efforts. Of you know, and you you get to accelerate. You know, we're gonna run into stuff because we always we always do. But it's a good way to kind of get some stuff knocked out. So I'm I'm excited about it. I think this might be a good incubator for you know what's what's to come in the future. So appreciate everybody being flexible. I know it's a super super hard time of the year. We've got like 1,000,001 things going on, and I couldn't be more appreciative for everybody coming together and doing this.
+
+Speaker 1  18:08  
+They had a couple of prerequisites, but I think a bunch of this has probably already been worked through. There was a bunch of tests around network connectivity. I suspect a bunch of these have already happened.
+
+Speaker 4  18:24  
+Yeah, yeah, that's already no, it's all done.
+
+Speaker 1  18:28  
+Okay,
+
+Speaker 4  18:29  
+the security
+
+Speaker 3  18:30  
+groups. We may
+
+Speaker 4  18:31  
+want we may want them to elaborate on what they mean by security groups, but all the other networking pieces are in place. Okay, good stuff. I mean, there's something else, and I don't know that we want to discuss it with them during this meeting. But Verint architecturally is going to be changing rather quickly, right? So we're going to have to, and we skip and JJ and I have already had discussions about how are we going to connect these two together. So I think we've got a good path forward. We got lucky with the variant cloud instance. They are in. It's been confirmed, as far as I know, that they are in the East region. So we can use the existing 10 gig pipe that we have there now to connect to the Verint cloud piece. That's where the recorders are actually going to be posted. So there'll have to be routes between these two coming through coming through our stuff. So we've got a pretty good handle on how we want to do that. But it might be something that we want to talk with with AWS about if we have you know a few minutes, a few free minutes towards Friday, like other business type of thing, right?
+
+Speaker 1  19:52  
+Yeah, we can probably find some time for it. That sounds good. All right, you guys. Well, looking forward to seeing you all in person. All right, we'll catch up with you on Wednesday morning, bright and early. Okay. Thanks, everyone. Thank
+
+Speaker 7  20:08  
+you, and next
+
+Speaker 4  20:09  
+week.
+
+Transcribed by https://otter.ai
