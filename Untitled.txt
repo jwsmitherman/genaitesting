@@ -1,0 +1,7 @@
+Subject: API Architecture and Deployment Decision
+
+Makun, spoke with Rubin and clarified that Transport.net is expected to call a dedicated custom API, which handles the Python-based AI and data-processing logic. In this design, Transport.net would call the API directly, so a C# wrapper may not be needed.
+
+The main deployment concern is that the current App Service Plan supports Windows, while the Python API requires Linux. Changing the hosting approach could affect multiple environments, including Dev, QA, and UAT, and may require additional costs and language-standardization work. Embedding Python within C# was considered, but could add unnecessary complexity and risk.
+
+The proposed architecture keeps the AI and data-analysis services modular in Python, with C# applications consuming them. The architecture review is scheduled for tomorrow, when the deployment approach and whether Python can be hosted independently are expected to be decided.
