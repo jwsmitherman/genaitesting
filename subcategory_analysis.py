@@ -78,6 +78,7 @@ import re
 import sys
 import time
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -89,6 +90,21 @@ from openpyxl.utils import get_column_letter
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
+
+# The same .env the service reads, in the same order, before llm is imported.
+#
+# golden_batch.py does not need this: it posts to the running service, and the
+# service loaded these itself at startup. This script calls the model directly,
+# so the settings have to be in THIS process. Without it the run reads the
+# whole sheet and then dies at the first model call, which is a slow way to
+# find out a variable is missing.
+try:
+    from dotenv import load_dotenv
+    for _root in (HERE.parent, HERE):
+        load_dotenv(_root / ".env.local", override=False)
+        load_dotenv(_root / ".env", override=False)
+except ImportError:
+    pass
 
 import llm  # noqa: E402
 
@@ -438,8 +454,8 @@ def valid_ids(tax: Dict[str, Any]) -> Dict[str, set]:
     return out
 
 
-def assign(client, trips: List[Dict[str, Any]],
-           tax: Dict[str, Any]) -> Dict[str, List[Dict[str, str]]]:
+def assign(client, trips: List[Dict[str, Any]], tax: Dict[str, Any],
+           workers: int = 4) -> Dict[str, List[Dict[str, str]]]:
     tax_text = taxonomy_for_prompt(tax)
     allowed = valid_ids(tax)
     labels: Dict[str, List[Dict[str, str]]] = defaultdict(list)
@@ -453,12 +469,22 @@ def assign(client, trips: List[Dict[str, Any]],
           f" {len(chunks)} chunk(s)")
 
     dropped = Counter()
-    for n, chunk in enumerate(chunks, 1):
+
+    def label_chunk(chunk):
         user = (f"TAXONOMY (use only these ids):\n\n{tax_text}\n\n"
                 f"TRIPS TO LABEL:\n\n{trip_evidence_block(chunk)}")
         try:
-            data = parse_json(ask(client, ASSIGN_SYSTEM, user))
+            return parse_json(ask(client, ASSIGN_SYSTEM, user)), None
         except Exception as exc:
+            return None, exc
+
+    # Labelling is chunk-independent, so it parallelises cleanly. Discovery
+    # does not: every chunk has to be seen before the taxonomy is settled.
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        results = list(pool.map(label_chunk, chunks))
+
+    for n, (data, exc) in enumerate(results, 1):
+        if data is None:
             print(f"    [{n}/{len(chunks)}] could not parse, skipped: {exc}")
             continue
         got = 0
@@ -656,9 +682,27 @@ def main() -> int:
                    help="defaults to the newest golden_scored_*.xlsx")
     p.add_argument("--taxonomy", default=None,
                    help="reuse an agreed taxonomy JSON instead of discovering one")
+    p.add_argument("--workers", type=int, default=4,
+                   help="parallel labelling calls in pass 2 (default 4)")
     p.add_argument("--discover-only", action="store_true",
                    help="write the taxonomy and stop, for review before labelling")
     args = p.parse_args()
+
+    # Checked before the sheet is read, so a missing setting costs a second
+    # rather than a full pass over the file.
+    missing = [v for v in ("CLAUDE_BASE_URL", "CLAUDE_DEPLOYMENT_NAME")
+               if not os.environ.get(v, "").strip()]
+    if missing:
+        print(f"FAIL   {' and '.join(missing)} not set.")
+        print(f"       Looked for .env.local and .env in:")
+        print(f"         {HERE.parent.resolve()}")
+        print(f"         {HERE.resolve()}")
+        print("       The service reads the same files. Either put the script's")
+        print("       folder beside them, or set the variables in this shell:")
+        print('         $env:CLAUDE_BASE_URL="https://<resource>/anthropic"')
+        print('         $env:CLAUDE_DEPLOYMENT_NAME="<deployment>"')
+        print('         $env:AZURE_CLIENT_ID="<managed identity client id>"')
+        return 1
 
     path = find_input(args.input)
     trips, _ = read_golden(path)
@@ -703,7 +747,7 @@ def main() -> int:
         return 0
 
     print("\nPASS 2  labelling trips")
-    labels = assign(client, trips, tax)
+    labels = assign(client, trips, tax, args.workers)
 
     print("\nPASS 3  building the report")
     out = GOLDEN_OUT / f"subcategories_{stamp}.xlsx"
