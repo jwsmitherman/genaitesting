@@ -1,5 +1,0 @@
-1,003 production transport orders from MUSC, Emory and NYU were assessed for medical necessity by the local API development, and each assessment was compared against the RCM determination and the matching ePCR crew record for the same trip.
-
-Each assessment was then classified by the clinical reason behind it within the four scored categories — mobility, level of consciousness, medical monitoring and isolation precautions — and reviewed with Robert, our new clinical and revenue cycle subject matter expert.
-
-The local API development was updated to return every question still needed to establish medical necessity rather than only one, each with its governing rule, and to extract any vital signs stated in the order.
